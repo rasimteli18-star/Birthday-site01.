@@ -85,22 +85,10 @@ p{color:#5f4b66;font-size:15px;line-height:1.6}
 <p>Happy Birthday. This little world is made only for you.</p>
 </section>
 <script>
-const screens=document.querySelectorAll('.screen');
-let i=0;
-const buttons=document.querySelectorAll('.btn');
-buttons.forEach(btn=>{
- btn.addEventListener('click',()=>{
-  if(i===2) document.querySelector('.flame').style.display='none';
-  screens[i].classList.remove('active');
-  i++;
-  if(screens[i]) screens[i].classList.add('active');
-  if(i===screens.length-1){setTimeout(()=>screens[i].classList.add('fade'),3000)}
- })
-});
- i++;
- if(screens[i]) screens[i].classList.add('active');
- if(i===screens.length-1){setTimeout(()=>screens[i].classList.add('fade'),3000)}
-});
-</script>
+const screens = document.querySelectorAll('.screen');
+let i = 0;function nextScreen(){ if(i === 2){ const flame = document.querySelector('.flame'); if(flame) flame.style.display = 'none'; } screens[i].classList.remove('active'); i++; if(screens[i]) screens[i].classList.add('active'); if(i === screens.length - 1){ setTimeout(()=>screens[i].classList.add('fade'),3000); } }
+
+const buttons = document.querySelectorAll('.btn'); buttons.forEach(btn => { btn.addEventListener('click', (e) => { e.stopPropagation(); nextScreen(); }); }); </script>
+
 </body>
 </html>
